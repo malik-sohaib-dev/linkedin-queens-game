@@ -689,7 +689,7 @@ function App() {
           </span>
           <a
             className="queens-footer__link"
-            href="https://malik-sohaib.vercel.app/"
+            href="https://maliksohaib.com/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Portfolio website (opens in new tab)"
