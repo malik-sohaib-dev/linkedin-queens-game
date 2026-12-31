@@ -1,0 +1,94 @@
+---
+// Shared <head> for every page: search snippet, canonical, share cards,
+// structured data and fonts. Each page passes its own title, description
+// and path; everything else is the same site-wide.
+import "../index.css";
+import "../guide.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** This page's path, e.g. "/". The canonical and og:url are built from it. */
+  path: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  /** schema.org JSON-LD for this page, written out as-is. */
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  path,
+  ogTitle = title,
+  ogDescription = description,
+  jsonLd,
+} = Astro.props;
+
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL("/og-image.png", Astro.site).href;
+const ogImageAlt =
+  "Queens puzzle: browser logic game with a colored region grid and castle pieces.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f2ec" />
+
+    <meta
+      name="google-site-verification"
+      content="0ZTrrL97S2aFuRMlZVYsS-S6tKxeIEnSZ6Waec875AE"
+    />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Malik Sohaib Ahmad" />
+    <link rel="canonical" href={canonical} />
+    <link rel="author" href="https://maliksohaib.com/" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="LinkedIn Queens Game" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    {
+      jsonLd && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd)}
+        />
+      )
+    }
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

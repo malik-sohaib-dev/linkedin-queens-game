@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import Guide from "../components/Guide.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import App from "../App.tsx";
+
+const site = "https://linkedin-queens-game.vercel.app/";
+
+// Search snippet: leads with the query people type ("linkedin queens") and
+// says what they get that LinkedIn's one-a-day puzzle doesn't.
+const title = "LinkedIn Queens Game: Play Unlimited Puzzles Free";
+const description =
+  "Play LinkedIn Queens with no daily limit: new boards from 5×5 to 10×10, a timer and the answer when you're stuck. Free, no sign-up, any browser.";
+const ogTitle = "LinkedIn Queens Game: Play Unlimited, Free";
+const ogDescription =
+  "Queens with no daily limit. New boards from 5×5 to 10×10, a timer, and the answer key when you're stuck. No sign-up.";
+
+const author = {
+  "@type": "Person",
+  name: "Malik Sohaib Ahmad",
+  url: "https://maliksohaib.com/",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${site}#website`,
+      name: "LinkedIn Queens Game",
+      alternateName: ["Queens Game", "Queens Unlimited"],
+      url: site,
+      inLanguage: "en",
+    },
+    {
+      "@type": "WebApplication",
+      name: "LinkedIn Queens Game",
+      alternateName: "Queens",
+      description:
+        "Unlimited LinkedIn Queens puzzles in the browser: one queen in every row, column and colored region, and no two queens touching. Boards from 5×5 to 10×10, with a timer and an answer key. Free, no sign-up.",
+      isPartOf: { "@id": `${site}#website` },
+      url: site,
+      image: `${site}og-image.png`,
+      applicationCategory: "GameApplication",
+      operatingSystem: "Any",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      isAccessibleForFree: true,
+      inLanguage: "en",
+      author: {
+        ...author,
+        jobTitle: "Full Stack and AI Engineer",
+        sameAs: [
+          "https://www.linkedin.com/in/malik-sohaib/",
+          "https://github.com/malik-sohaib-dev",
+        ],
+      },
+      maintainer: author,
+      codeRepository: "https://github.com/malik-sohaib-dev/linkedin-queens-game",
+    },
+  ],
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  path="/"
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  jsonLd={jsonLd}
+>
+  <!--
+    The game renders in the browser only, as before (its boards are random).
+    #root fills the first screen (index.css), so the guide below is static
+    HTML that search engines read without running the game.
+  -->
+  <div id="root"><App client:only="react" /></div>
+
+  <div class="queens-below">
+    <Guide />
+    <SiteFooter />
+  </div>
+</Base>
