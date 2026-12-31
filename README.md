@@ -26,7 +26,7 @@ Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
 
 - [GitHub (this repository)](https://github.com/malik-sohaib-dev/linkedin-queens-game)
 - [LinkedIn](https://www.linkedin.com/in/malik-sohaib/)
-- [Portfolio](https://malik-sohaib.vercel.app/)
+- [Portfolio](https://maliksohaib.com/)
 
 ---
 
