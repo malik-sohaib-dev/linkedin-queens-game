@@ -2,17 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f2ec" />
 
     <meta name="google-site-verification" content="0ZTrrL97S2aFuRMlZVYsS-S6tKxeIEnSZ6Waec875AE" />
 
-    <!-- Primary SEO: puzzle first; creator credits subtle -->
-    <title>LinkedIn Queens Game | browser puzzle</title>
+    <!-- Search snippet: leads with the query people type ("linkedin queens") and says what they get that LinkedIn doesn't give -->
+    <title>LinkedIn Queens Game: Play Unlimited Puzzles Free</title>
     <meta
       name="description"
-      content="LinkedIn-style Queens in your browser: one queen per colored region, unique rows and columns, no diagonal contact. Free. By Malik Sohaib Ahmad, Full Stack & AI Engineer."
+      content="Play LinkedIn Queens with no daily limit: new boards from 5×5 to 10×10, a timer and the answer when you're stuck. Free, no sign-up, any browser."
     />
     <meta name="author" content="Malik Sohaib Ahmad" />
     <link rel="canonical" href="https://linkedin-queens-game.vercel.app/" />
@@ -24,10 +24,10 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="LinkedIn Queens Game" />
     <meta property="og:url" content="https://linkedin-queens-game.vercel.app/" />
-    <meta property="og:title" content="LinkedIn Queens Game" />
+    <meta property="og:title" content="LinkedIn Queens Game: Play Unlimited, Free" />
     <meta
       property="og:description"
-      content="Place one queen per region: no shared row, column, or corner-touching diagonals. Free browser puzzle."
+      content="Queens with no daily limit. New boards from 5×5 to 10×10, a timer, and the answer key when you're stuck. No sign-up."
     />
     <meta
       property="og:image"
@@ -43,10 +43,10 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="LinkedIn Queens Game" />
+    <meta name="twitter:title" content="LinkedIn Queens Game: Play Unlimited, Free" />
     <meta
       name="twitter:description"
-      content="LinkedIn-style Queens in the browser. One queen per region; rows, columns, and diagonals respected."
+      content="Queens with no daily limit. New boards from 5×5 to 10×10, a timer, and the answer key when you're stuck. No sign-up."
     />
     <meta
       name="twitter:image"
@@ -62,10 +62,19 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://linkedin-queens-game.vercel.app/#website",
+            "name": "LinkedIn Queens Game",
+            "alternateName": ["Queens Game", "Queens Unlimited"],
+            "url": "https://linkedin-queens-game.vercel.app/",
+            "inLanguage": "en"
+          },
+          {
             "@type": "WebApplication",
             "name": "LinkedIn Queens Game",
             "alternateName": "Queens",
-            "description": "Browser puzzle based on LinkedIn Queens: place one queen per colored region with at most one per row and column and no diagonally adjacent queens.",
+            "description": "Unlimited LinkedIn Queens puzzles in the browser: one queen in every row, column and colored region, and no two queens touching. Boards from 5×5 to 10×10, with a timer and an answer key. Free, no sign-up.",
+            "isPartOf": { "@id": "https://linkedin-queens-game.vercel.app/#website" },
             "url": "https://linkedin-queens-game.vercel.app/",
             "image": "https://linkedin-queens-game.vercel.app/og-image.png",
             "applicationCategory": "GameApplication",
@@ -80,7 +89,7 @@
               "url": "https://maliksohaib.com/",
               "sameAs": [
                 "https://www.linkedin.com/in/malik-sohaib/",
-                "https://github.com/malik-sohaib-dev/linkedin-queens-game"
+                "https://github.com/malik-sohaib-dev"
               ]
             },
             "maintainer": {
