@@ -2,7 +2,7 @@
 
 <img src="./public/og-image.png">
 
-A browser implementation of the **LinkedIn-style Queens** puzzle: place one queen per colored region so that no two queens share a row or column, and **no two queens touch diagonally** (corner-adjacent cells are forbidden, not full “bishop” diagonals). Built with **React 19**, **TypeScript**, and **Vite**.
+A browser implementation of the **LinkedIn-style Queens** puzzle: place one queen per colored region so that no two queens share a row or column, and **no two queens touch diagonally** (corner-adjacent cells are forbidden, not full “bishop” diagonals). Built with **Astro** (static pages) and **React 19** + **TypeScript** (the game).
 
 | | |
 | --- | --- |
@@ -16,7 +16,9 @@ npm install
 npm run dev
 ```
 
-Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
+Other scripts: `npm run build` (type check + static build to `dist/`), `npm run preview`, `npm run lint`. Needs Node 24.
+
+Pages live in `src/pages/` and share `src/layouts/Base.astro` (title, description, canonical, share cards, structured data). The game is `src/App.tsx`, loaded on the home page as a browser-only island.
 
 ---
 

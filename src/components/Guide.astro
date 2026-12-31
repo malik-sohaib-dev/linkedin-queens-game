@@ -1,0 +1,131 @@
+---
+// How to play, solving tips and FAQ. Static HTML: no JS ships with it.
+---
+
+<section class="queens-guide" aria-labelledby="guide-title">
+  <div class="queens-guide__intro">
+    <h1 id="guide-title">Play LinkedIn Queens, unlimited and free</h1>
+    <p class="queens-guide__lead">
+      This is the Queens puzzle from LinkedIn's daily games, without the
+      one-a-day limit. Every board is made fresh in your browser: pick a
+      size from 5×5 to 10×10, press <em>New puzzle</em> whenever you want
+      another, and race the timer. It's free, there's nothing to sign up
+      for, and it works on phones and computers.
+    </p>
+  </div>
+
+  <div class="queens-guide__grid">
+    <div class="queens-guide__card">
+      <h2>How to play Queens</h2>
+      <p>
+        Place one queen in every row, every column and every colored
+        region of the grid.
+      </p>
+      <ul>
+        <li>
+          <strong>One per row and column.</strong> No two queens share a
+          row or a column.
+        </li>
+        <li>
+          <strong>One per region.</strong> Each colored region holds
+          exactly one queen.
+        </li>
+        <li>
+          <strong>No touching.</strong> Queens can't sit on neighboring
+          squares, diagonals included.
+        </li>
+      </ul>
+      <p>
+        Tap a square once for a dot (your note that no queen goes there),
+        twice for a queen, and a third time to clear it. Hold and drag to
+        dot several squares at once. <em>Restart</em> clears your moves,
+        <em>New puzzle</em> deals a fresh board at the same size, and
+        <em>Show solution</em> opens the answer key when you're stuck.
+      </p>
+    </div>
+
+    <div class="queens-guide__card">
+      <h2>Tips to solve Queens faster</h2>
+      <ol>
+        <li>
+          <strong>Start with the smallest region.</strong> A region of one
+          or two squares leaves almost no choice, and its queen rules out
+          the squares around it.
+        </li>
+        <li>
+          <strong>Dot everything a queen rules out.</strong> A queen takes
+          its whole row, its whole column and the eight squares touching
+          it. Dots make the next move obvious.
+        </li>
+        <li>
+          <strong>Find a region stuck in one line.</strong> If every
+          square of a region sits in the same row, that row's queen has to
+          be in that region, so dot the rest of the row. The same goes for
+          columns.
+        </li>
+        <li>
+          <strong>Count regions against lines.</strong> If two regions fit
+          entirely inside the same two rows, those rows belong to them, so
+          dot every other square in those rows. Three regions in three
+          rows works the same way, and so do columns.
+        </li>
+        <li>
+          <strong>Dot squares that touch a whole region.</strong> A square
+          that touches every open square of another region can't hold a
+          queen: putting one there would leave that region empty.
+        </li>
+        <li>
+          <strong>Test a square only when you're stuck.</strong> Imagine a
+          queen there. If some row, column or region would be left with no
+          open square, dot it and move on.
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="queens-guide__card">
+    <h2>Questions</h2>
+    <div class="queens-guide__faq">
+      <div>
+        <h3>Is this the official LinkedIn Queens?</h3>
+        <p>
+          No. It's an independent, fan-made version with the same rules,
+          and it isn't affiliated with LinkedIn. LinkedIn posts one Queens
+          puzzle a day; here you can play as many as you like.
+        </p>
+      </div>
+      <div>
+        <h3>Can I play more than one Queens puzzle a day?</h3>
+        <p>
+          Yes. Press <em>New puzzle</em> for a fresh board at any time.
+          There's no daily limit and no waiting for tomorrow.
+        </p>
+      </div>
+      <div>
+        <h3>Which board sizes can I play?</h3>
+        <p>
+          Any size from 5×5 to 10×10. Pick one from the size menu at the
+          top. Bigger boards have more regions and take longer to crack.
+        </p>
+      </div>
+      <div>
+        <h3>What if I get stuck?</h3>
+        <p>
+          Press <em>Show solution</em> to see the answer key, then finish
+          the board yourself or start a new one.
+        </p>
+      </div>
+      <div>
+        <h3>Do I need a LinkedIn account?</h3>
+        <p>
+          No. It runs in any browser, with no account, no app to install
+          and no ads.
+        </p>
+      </div>
+      <div>
+        <h3>Is it free?</h3>
+        <p>Yes, completely. The code is open on GitHub, too.</p>
+      </div>
+    </div>
+  </div>
+</section>
