@@ -1,0 +1,145 @@
+/*
+  Guide and footer below the game. Their markup is plain HTML in index.html,
+  outside #root, so search engines read it without running the app. #root
+  fills the first screen (min-height: 100dvh), so this starts below the board
+  and doesn't shift it.
+*/
+.queens-below {
+  position: relative;
+  z-index: 1;
+  max-width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.queens-guide {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.queens-guide__intro {
+  max-width: 46rem;
+  margin-bottom: clamp(0.25rem, 1vw, 0.5rem);
+}
+
+.queens-guide h1 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.queens-guide__lead {
+  margin: 0;
+  font-size: clamp(1rem, 1.6vw, 1.0625rem);
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.queens-guide__grid {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+@media (min-width: 900px) {
+  .queens-guide__grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.queens-guide__card {
+  padding: clamp(1.15rem, 2.5vw, 1.65rem);
+  background: rgba(255, 252, 247, 0.78);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.queens-guide h2 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.queens-guide h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.975rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.queens-guide p,
+.queens-guide li {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.queens-guide p {
+  margin: 0 0 0.8rem;
+}
+
+.queens-guide p:last-child {
+  margin-bottom: 0;
+}
+
+.queens-guide ul,
+.queens-guide ol {
+  margin: 0 0 0.9rem;
+  padding-left: 1.25rem;
+}
+
+.queens-guide ol:last-child {
+  margin-bottom: 0;
+}
+
+.queens-guide li {
+  margin-bottom: 0.55rem;
+  padding-left: 0.15rem;
+}
+
+.queens-guide li:last-child {
+  margin-bottom: 0;
+}
+
+.queens-guide li::marker {
+  color: var(--ink-muted);
+}
+
+.queens-guide strong {
+  font-weight: 600;
+}
+
+.queens-guide__faq {
+  display: grid;
+  gap: 1.15rem 2.25rem;
+}
+
+@media (min-width: 900px) {
+  .queens-guide__faq {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.queens-below .queens-footer {
+  margin-top: 0;
+}
+
+.queens-footer__note {
+  flex-basis: 100%;
+  margin: 0;
+  opacity: 0.8;
+}
