@@ -6,7 +6,12 @@
 */
 .queens-below {
   position: relative;
-  z-index: 1;
+  /*
+    Below .queens-app (z-index 1), whose pop-ups, celebration and confetti
+    are fixed layers inside it: at 1 this later sibling would paint over
+    them once the page is scrolled. Still above the mesh (also 0, earlier).
+  */
+  z-index: 0;
   max-width: min(100%, 1280px);
   margin: 0 auto;
   padding: 0 clamp(1.25rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.75rem);
